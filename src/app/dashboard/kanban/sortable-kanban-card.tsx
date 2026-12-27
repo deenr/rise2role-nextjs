@@ -13,14 +13,17 @@ export function SortableKanbanCard({ color, jobApplication, categories }: { colo
     <div
       ref={setNodeRef}
       style={{ transform: CSS.Translate.toString(transform), transition }}
-      className={cn('cursor-grab touch-manipulation rounded-md', isDragging && 'opacity-40')}
+      className={cn('cursor-grab touch-manipulation rounded-md', isDragging && 'border-2 border-dashed border-primary bg-primary/10')}
       {...attributes}
       // The card's menu and dialogs are rendered outside it, but their events still bubble here.
       onMouseDown={(event) => event.currentTarget.contains(event.target as Node) && listeners?.onMouseDown(event)}
       onTouchStart={(event) => event.currentTarget.contains(event.target as Node) && listeners?.onTouchStart(event)}
       onKeyDown={(event) => event.target === event.currentTarget && listeners?.onKeyDown(event)}
     >
-      <KanbanCard color={color} jobApplication={jobApplication} categories={categories} />
+      {/* While dragged, the card leaves a dashed slot of its own size. */}
+      <div className={cn(isDragging && 'invisible')}>
+        <KanbanCard color={color} jobApplication={jobApplication} categories={categories} />
+      </div>
     </div>
   );
 }

@@ -31,22 +31,8 @@ export async function updateJobApplication(data: jobApplication): Promise<Action
   return { success: true };
 }
 
-/** Drops an application onto a column (to the end of it) or onto another application (into its place). */
-export function moveJobApplication(id: string, overId: string) {
-  const { applications } = getDemoState();
-  const from = applications.findIndex((application) => application.id === id);
-  if (from === -1) return;
-
-  const next = [...applications];
-  const [moved] = next.splice(from, 1);
-  const to = applications.findIndex((application) => application.id === overId);
-
-  if (to === -1) {
-    next.push({ ...moved, categoryId: overId });
-  } else {
-    next.splice(to, 0, { ...moved, categoryId: applications[to].categoryId });
-  }
-  updateDemoState({ applications: next });
+export function setJobApplications(applications: jobApplication[]) {
+  updateDemoState({ applications });
 }
 
 export async function deleteJobApplication(formData: FormData): Promise<ActionResult> {
