@@ -1,7 +1,7 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 
-export async function ProfileSectionSkeleton() {
+export function ProfileSectionSkeleton() {
   return (
     <section className="mt-8 flex max-w-lg flex-col gap-6">
       <header>

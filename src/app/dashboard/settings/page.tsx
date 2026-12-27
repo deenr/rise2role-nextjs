@@ -1,12 +1,8 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Suspense } from 'react';
 import { ProfileSection } from './profile/profile-section';
-import { ProfileSectionSkeleton } from './profile/profile-section-skeleton';
-import { ResetPasswordForm } from './reset-password-form';
 import { ShareSection } from './share/share-section';
-import { ShareSectionSkeleton } from './share/share-section-skeleton';
 
-export default async function DashboardSettingsPage({ searchParams: searchParamsPromise }: { searchParams: Promise<{ tab: 'profile' | 'share' | 'reset-password' }> }) {
+export default async function DashboardSettingsPage({ searchParams: searchParamsPromise }: { searchParams: Promise<{ tab: 'profile' | 'share' }> }) {
   const params = await searchParamsPromise;
   const defaultTab = params.tab ?? 'profile';
 
@@ -17,20 +13,12 @@ export default async function DashboardSettingsPage({ searchParams: searchParams
         <TabsList className="flex w-fit flex-row justify-start">
           <TabsTrigger value="profile">My profile</TabsTrigger>
           <TabsTrigger value="share">Share</TabsTrigger>
-          <TabsTrigger value="reset-password">Reset password</TabsTrigger>
         </TabsList>
         <TabsContent value="profile">
-          <Suspense fallback={<ProfileSectionSkeleton />}>
-            <ProfileSection />
-          </Suspense>
+          <ProfileSection />
         </TabsContent>
         <TabsContent value="share">
-          <Suspense fallback={<ShareSectionSkeleton />}>
-            <ShareSection />
-          </Suspense>
-        </TabsContent>
-        <TabsContent value="reset-password">
-          <ResetPasswordForm />
+          <ShareSection />
         </TabsContent>
       </Tabs>
     </div>

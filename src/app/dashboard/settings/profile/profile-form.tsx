@@ -4,7 +4,7 @@ import { FormMessage, Message } from '@/components/form-message';
 import { SubmitButton } from '@/components/submit-button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { userProfile } from '@prisma/client';
+import { userProfile } from '@/types/models';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { updateProfileAction } from '../actions';
@@ -28,7 +28,6 @@ export function ProfileForm({ profile }: { profile: userProfile }) {
 
   return (
     <form className="grid w-full max-w-lg gap-6" action={handleUpdateProfile}>
-      <input type="hidden" name="id" value={profile.id} />
       <div className="grid gap-6 xs:grid-cols-2">
         <div className="grid gap-2">
           <Label htmlFor="firstName">First name</Label>

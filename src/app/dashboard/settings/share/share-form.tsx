@@ -6,20 +6,20 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
-import { sharedBoardLink } from '@prisma/client';
+import { sharedBoardLink } from '@/types/models';
 import { Check, Copy } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { updateSharedBoardAction } from '../actions';
 
-export function ShareForm({ kanbanBoardId, sharedBoard }: { kanbanBoardId: string; sharedBoard: sharedBoardLink | null }) {
-  const [uniquePath, setUniquePath] = useState(sharedBoard?.linkToken ?? '');
-  const [isSharedEnabled, setIsSharingEnabled] = useState(sharedBoard?.enabled ?? false);
+export function ShareForm({ sharedBoard }: { sharedBoard: sharedBoardLink }) {
+  const [uniquePath, setUniquePath] = useState(sharedBoard.linkToken);
+  const [isSharedEnabled, setIsSharingEnabled] = useState(sharedBoard.enabled);
   const [copied, setCopied] = useState(false);
   const [message, setMessage] = useState<Message | null>(null);
 
   const handleCopy = () => {
-    const fullUrl = `https://r2r.deanreymen.be/board/${uniquePath}`;
+    const fullUrl = `${window.location.origin}/board/${uniquePath}`;
     try {
       navigator.clipboard.writeText(fullUrl);
       setCopied(true);
@@ -44,7 +44,6 @@ export function ShareForm({ kanbanBoardId, sharedBoard }: { kanbanBoardId: strin
 
   return (
     <form className="grid w-full max-w-lg gap-6" action={handleUpdateSharedBoard}>
-      <input type="hidden" name="kanbanBoardId" value={kanbanBoardId} readOnly />
       <div className="flex flex-row items-center gap-2">
         <Switch id="sharingEnabled" checked={isSharedEnabled} onCheckedChange={setIsSharingEnabled} />
         <input type="hidden" name="sharingEnabled" value={isSharedEnabled + ''} readOnly />
@@ -54,7 +53,7 @@ export function ShareForm({ kanbanBoardId, sharedBoard }: { kanbanBoardId: strin
         <Label htmlFor="urlToken">Public URL</Label>
         <div className="relative flex flex-row shadow-sm">
           <span className={cn('flex h-9 items-center rounded-l-md border border-r-0 py-1 pl-3 pr-2 text-muted-foreground md:text-sm', isSharedEnabled ? '' : 'opacity-50')}>
-            r2r.deanreymen.be/board/
+            {window.location.host}/board/
           </span>
           <Input
             className="rounded-l-none pl-2 shadow-none"
@@ -71,6 +70,7 @@ export function ShareForm({ kanbanBoardId, sharedBoard }: { kanbanBoardId: strin
             </button>
           )}
         </div>
+        <p className="text-xs text-muted-foreground">In this demo the link only shows your board in this browser. Anyone else sees the example board, or none.</p>
       </div>
       <div className="flex gap-6">
         {message && <FormMessage message={message} />}

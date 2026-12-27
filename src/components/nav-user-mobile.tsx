@@ -13,7 +13,7 @@ export function NavUserMobile({
   userProfile,
   ...props
 }: {
-  logout?: () => Promise<void>;
+  logout?: () => void;
   userProfile: {
     email: string;
     firstName: string | null;

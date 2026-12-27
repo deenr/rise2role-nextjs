@@ -12,7 +12,7 @@ export function NavUserDesktop({
   className,
   ...props
 }: {
-  logout?: () => Promise<void>;
+  logout?: () => void;
   userProfile: {
     email: string;
     firstName: string | null;

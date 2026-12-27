@@ -1,9 +1,8 @@
 import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Suspense } from 'react';
 import { CategoriesSection } from './categories-section';
 
-export default async function CategoriesPage() {
+export default function CategoriesPage() {
   return (
     <div className="px-4 pb-12 md:px-8">
       <header>
@@ -11,9 +10,7 @@ export default async function CategoriesPage() {
         <p className="text-base text-muted-foreground">View and/or edit your categories here</p>
       </header>
       <section className="mt-8 flex max-w-lg flex-col gap-6">
-        <Suspense fallback={<CategoriesSkeleton />}>
-          <CategoriesSection />
-        </Suspense>
+        <CategoriesSection skeleton={<CategoriesSkeleton />} />
       </section>
     </div>
   );
