@@ -1,0 +1,212 @@
+{
+  "profile": {
+    "email": "demo@example.com",
+    "firstName": "Demo",
+    "lastName": "User",
+    "role": "Frontend Developer"
+  },
+  "categories": [
+    {
+      "id": "c0000000-0000-4000-8000-000000000001",
+      "name": "Interested",
+      "order": 1,
+      "hexColor": "#4b5563"
+    },
+    {
+      "id": "c0000000-0000-4000-8000-000000000002",
+      "name": "Applied",
+      "order": 2,
+      "hexColor": "#0284c7"
+    },
+    {
+      "id": "c0000000-0000-4000-8000-000000000003",
+      "name": "Interview",
+      "order": 3,
+      "hexColor": "#f59e0b"
+    },
+    {
+      "id": "c0000000-0000-4000-8000-000000000004",
+      "name": "Offer",
+      "order": 4,
+      "hexColor": "#16a34a"
+    },
+    {
+      "id": "c0000000-0000-4000-8000-000000000005",
+      "name": "Rejected",
+      "order": 5,
+      "hexColor": "#dc2626"
+    }
+  ],
+  "applications": [
+    {
+      "id": "a0000000-0000-4000-8000-000000000006",
+      "categoryId": "c0000000-0000-4000-8000-000000000001",
+      "jobTitle": "Frontend Developer",
+      "companyName": "Nimbus Orchard Labs",
+      "companySize": "51-200",
+      "companyIndustry": "SaaS",
+      "location": "Ghent, Belgium",
+      "workModel": "Hybrid",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Tailwind"
+      ],
+      "jobUrl": "https://example.com/jobs/1"
+    },
+    {
+      "id": "a0000000-0000-4000-8000-000000000007",
+      "categoryId": "c0000000-0000-4000-8000-000000000001",
+      "jobTitle": "UI Engineer",
+      "companyName": "Papaya Pixel Studio",
+      "companySize": "11-50",
+      "companyIndustry": "Design",
+      "location": "Remote, EU",
+      "workModel": "Remote",
+      "skills": [
+        "Figma",
+        "CSS",
+        "Storybook"
+      ],
+      "jobUrl": "https://example.com/jobs/2"
+    },
+    {
+      "id": "a0000000-0000-4000-8000-000000000008",
+      "categoryId": "c0000000-0000-4000-8000-000000000001",
+      "jobTitle": "Full Stack Developer",
+      "companyName": "Harbor & Finch",
+      "companySize": "201-500",
+      "companyIndustry": "Logistics",
+      "location": "Antwerp, Belgium",
+      "workModel": "On-site",
+      "skills": [
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "jobUrl": "https://example.com/jobs/3"
+    },
+    {
+      "id": "a0000000-0000-4000-8000-000000000009",
+      "categoryId": "c0000000-0000-4000-8000-000000000002",
+      "jobTitle": "React Developer",
+      "companyName": "Tidewater Books",
+      "companySize": "51-200",
+      "companyIndustry": "E-commerce",
+      "location": "Brussels, Belgium",
+      "workModel": "Hybrid",
+      "skills": [
+        "React",
+        "GraphQL"
+      ],
+      "jobUrl": "https://example.com/jobs/4"
+    },
+    {
+      "id": "a0000000-0000-4000-8000-000000000010",
+      "categoryId": "c0000000-0000-4000-8000-000000000002",
+      "jobTitle": "Next.js Developer",
+      "companyName": "Quillfield",
+      "companySize": "11-50",
+      "companyIndustry": "Publishing",
+      "location": "Amsterdam, Netherlands",
+      "workModel": "Remote",
+      "skills": [
+        "Next.js",
+        "TypeScript"
+      ],
+      "jobUrl": "https://example.com/jobs/5"
+    },
+    {
+      "id": "a0000000-0000-4000-8000-000000000011",
+      "categoryId": "c0000000-0000-4000-8000-000000000002",
+      "jobTitle": "Web Developer",
+      "companyName": "Mosswood Energy",
+      "companySize": "501-1000",
+      "companyIndustry": "Energy",
+      "location": "Leuven, Belgium",
+      "workModel": "Hybrid",
+      "skills": [
+        "Angular",
+        "RxJS"
+      ],
+      "jobUrl": "https://example.com/jobs/6"
+    },
+    {
+      "id": "a0000000-0000-4000-8000-000000000012",
+      "categoryId": "c0000000-0000-4000-8000-000000000003",
+      "jobTitle": "Frontend Engineer",
+      "companyName": "Lumenfield Care",
+      "companySize": "201-500",
+      "companyIndustry": "Healthcare",
+      "location": "Hasselt, Belgium",
+      "workModel": "Hybrid",
+      "skills": [
+        "React",
+        "Testing Library"
+      ],
+      "jobUrl": "https://example.com/jobs/7"
+    },
+    {
+      "id": "a0000000-0000-4000-8000-000000000013",
+      "categoryId": "c0000000-0000-4000-8000-000000000003",
+      "jobTitle": "Product Engineer",
+      "companyName": "Copperleaf Bank",
+      "companySize": "1000+",
+      "companyIndustry": "Fintech",
+      "location": "Brussels, Belgium",
+      "workModel": "On-site",
+      "skills": [
+        "TypeScript",
+        "Accessibility"
+      ],
+      "jobUrl": "https://example.com/jobs/8"
+    },
+    {
+      "id": "a0000000-0000-4000-8000-000000000014",
+      "categoryId": "c0000000-0000-4000-8000-000000000004",
+      "jobTitle": "Junior Frontend Developer",
+      "companyName": "Brightwillow",
+      "companySize": "11-50",
+      "companyIndustry": "Education",
+      "location": "Genk, Belgium",
+      "workModel": "Hybrid",
+      "skills": [
+        "React",
+        "Tailwind"
+      ],
+      "jobUrl": "https://example.com/jobs/9"
+    },
+    {
+      "id": "a0000000-0000-4000-8000-000000000015",
+      "categoryId": "c0000000-0000-4000-8000-000000000005",
+      "jobTitle": "Software Engineer",
+      "companyName": "Starling Freight",
+      "companySize": "1000+",
+      "companyIndustry": "Transport",
+      "location": "Rotterdam, Netherlands",
+      "workModel": "On-site",
+      "skills": [
+        "Java",
+        "Spring"
+      ],
+      "jobUrl": "https://example.com/jobs/10"
+    },
+    {
+      "id": "a0000000-0000-4000-8000-000000000016",
+      "categoryId": "c0000000-0000-4000-8000-000000000005",
+      "jobTitle": "Mobile Developer",
+      "companyName": "Pebble & Pine",
+      "companySize": "1-10",
+      "companyIndustry": "Travel",
+      "location": "Remote, EU",
+      "workModel": "Remote",
+      "skills": [
+        "React Native"
+      ],
+      "jobUrl": "https://example.com/jobs/11"
+    }
+  ],
+  "sharedBoard": {
+    "linkToken": "demo",
+    "enabled": true
+  }
+}

@@ -1,17 +1,21 @@
-import { Button } from '@/components/ui/button';
-import { getCategories } from '@/data-access/categories';
-import { getCurrentUser } from '@/lib/session';
-import Link from 'next/link';
-import { KanbanColumn } from './kanban-column';
+'use client';
 
-export default async function KanbanPage() {
-  const user = await getCurrentUser();
-  const categories = await getCategories(user);
+import { Button } from '@/components/ui/button';
+import { sortedCategories, useDemoState } from '@/demo/store';
+import Link from 'next/link';
+import { KanbanBoard } from './kanban-board';
+import Loading from './loading';
+
+export default function KanbanPage() {
+  const demo = useDemoState();
+  if (!demo) return <Loading />;
+
+  const categories = sortedCategories(demo);
 
   return (
     <div className="flex flex-1 flex-row gap-4 overflow-y-scroll px-4 pb-12 md:px-8">
       {categories.length > 0 ? (
-        categories.map((category) => <KanbanColumn key={category.id} category={category} categories={categories} />)
+        <KanbanBoard categories={categories} jobApplications={demo.applications} />
       ) : (
         <div>
           <header>

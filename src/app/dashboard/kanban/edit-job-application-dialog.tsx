@@ -10,11 +10,11 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { JobApplication } from '@/types/job-application';
-import { jobApplication, jobCategory } from '@prisma/client';
+import { jobApplication, jobCategory } from '@/types/models';
 import { Pencil } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
-import { updateJobApplication } from './actions'; // Assume this function exists to handle updates
+import { updateJobApplication } from './actions';
 
 const emptyJobApplicationData = {
   categoryId: '',
@@ -46,11 +46,10 @@ export function EditJobApplicationDialog({ jobApplication, categories, onDialogC
   async function handleUpdateJobApplication(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const updatedData = { ...data, id: jobApplication.id, kanbanBoardId: jobApplication.kanbanBoardId };
+    const updatedData = { ...data, id: jobApplication.id };
     const result = await updateJobApplication(updatedData);
 
     if (result.success) {
-      await updateJobApplication(updatedData);
       toast.success('Job application updated successfully');
 
       onOpenChange(false);

@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { jobApplication, jobCategory } from '@prisma/client';
+import { jobApplication, jobCategory } from '@/types/models';
 import { Building2, ExternalLink, Globe2, MapPin, MoreVertical, Users } from 'lucide-react';
 import { useState } from 'react';
 import { DeleteJobApplicationButton } from './delete-job-application-button';

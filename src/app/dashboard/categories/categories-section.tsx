@@ -1,16 +1,17 @@
-import { getCategories } from '@/data-access/categories';
-import { getCurrentUser } from '@/lib/session';
+'use client';
+
+import { sortedCategories, useDemoState } from '@/demo/store';
 import { CategoriesDnd } from './categories-dnd';
 import { NewCategoryDialog } from './new-category-dialog';
 
-export async function CategoriesSection() {
-  const user = await getCurrentUser();
-  const categories = await getCategories(user);
+export function CategoriesSection({ skeleton }: { skeleton: React.ReactNode }) {
+  const demo = useDemoState();
+  if (!demo) return skeleton;
 
   return (
     <>
-      <CategoriesDnd categories={categories} />
-      <NewCategoryDialog order={categories.length} />
+      <CategoriesDnd categories={sortedCategories(demo)} />
+      <NewCategoryDialog />
     </>
   );
 }

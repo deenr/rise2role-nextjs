@@ -19,7 +19,6 @@ export function DeleteJobApplicationButton({ id, jobTitle, category, onDialogClo
     const result = await deleteJobApplication(formData);
 
     if (result.success) {
-      await deleteJobApplication(formData);
       toast.success('Job application deleted successfully');
 
       onDialogClose();

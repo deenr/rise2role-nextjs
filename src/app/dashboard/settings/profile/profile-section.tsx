@@ -1,11 +1,13 @@
-import { Card, CardContent } from '@/components/ui/card';
-import { getUserProfile } from '@/data-access/user-profile';
-import { getCurrentUser } from '@/lib/session';
-import { ProfileForm } from './profile-form';
+'use client';
 
-export async function ProfileSection() {
-  const user = await getCurrentUser();
-  const userProfile = await getUserProfile(user);
+import { Card, CardContent } from '@/components/ui/card';
+import { useDemoState } from '@/demo/store';
+import { ProfileForm } from './profile-form';
+import { ProfileSectionSkeleton } from './profile-section-skeleton';
+
+export function ProfileSection() {
+  const demo = useDemoState();
+  if (!demo) return <ProfileSectionSkeleton />;
 
   return (
     <section className="mt-8 flex max-w-lg flex-col gap-6">
@@ -15,7 +17,7 @@ export async function ProfileSection() {
       </header>
       <Card>
         <CardContent className="pt-6">
-          <ProfileForm profile={userProfile!} />
+          <ProfileForm profile={demo.profile} />
         </CardContent>
       </Card>
     </section>

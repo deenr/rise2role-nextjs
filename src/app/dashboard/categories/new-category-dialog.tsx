@@ -13,7 +13,7 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { createCategory as createCategoryAction } from './actions';
 
-export function NewCategoryDialog({ order }: { order: number }) {
+export function NewCategoryDialog() {
   const [isOpen, setIsOpen] = useState(false);
   const [name, setName] = useState<string>('');
   const [color, setColor] = useState<string>('');
@@ -54,7 +54,6 @@ export function NewCategoryDialog({ order }: { order: number }) {
           <DialogDescription className="sr-only">Dialog to add a new category</DialogDescription>
         </DialogHeader>
         <form action={createCategory}>
-          <input type="hidden" name="order" value={order} />
           <input type="hidden" name="color" value={color} />
           <div className="flex flex-row gap-4">
             <div className="min-w-32 max-w-32 space-y-2">
