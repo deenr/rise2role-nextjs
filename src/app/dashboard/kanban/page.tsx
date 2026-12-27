@@ -3,7 +3,7 @@
 import { Button } from '@/components/ui/button';
 import { sortedCategories, useDemoState } from '@/demo/store';
 import Link from 'next/link';
-import { KanbanColumn } from './kanban-column';
+import { KanbanBoard } from './kanban-board';
 import Loading from './loading';
 
 export default function KanbanPage() {
@@ -15,9 +15,7 @@ export default function KanbanPage() {
   return (
     <div className="flex flex-1 flex-row gap-4 overflow-y-scroll px-4 pb-12 md:px-8">
       {categories.length > 0 ? (
-        categories.map((category) => (
-          <KanbanColumn key={category.id} category={category} categories={categories} jobApplications={demo.applications.filter(({ categoryId }) => categoryId === category.id)} />
-        ))
+        <KanbanBoard categories={categories} jobApplications={demo.applications} />
       ) : (
         <div>
           <header>

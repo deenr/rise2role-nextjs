@@ -13,7 +13,7 @@ In today's competitive job market, staying organized is key to landing your drea
 
 **Why Rise2Role?**
 
-- 📊 **Visual Progress:** Track your applications across different stages with our intuitive drag-and-drop Kanban board (coming soon), designed for seamless user interaction.
+- 📊 **Visual Progress:** Track your applications across different stages with our intuitive drag-and-drop Kanban board.
 - 🧪 **Demo mode:** The app runs entirely in your browser. Your changes are saved in local storage, on your device only.
 - 📱 **Responsive Design:** Built with Next.js, Rise2Role offers a fully responsive experience, allowing you to manage your job search from any device, whether it's a desktop, tablet, or mobile.
 - ⚡ **Fast Performance:** Leveraging Next.js's static site generation, Rise2Role delivers fast load times and optimal performance, enhancing your user experience.
